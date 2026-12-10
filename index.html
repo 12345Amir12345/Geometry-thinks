@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прямоугольный треугольник PRO — Энциклопедия, Экзамен 20 задач и Квиз</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        /* Тетрадная сетка для чертежей */
+        .blueprint-grid {
+            background-color: #f8fafc;
+            background-image:
+                linear-gradient(to right, rgba(79, 70, 229, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(79, 70, 229, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .blueprint-grid {
+            background-color: #0b1120;
+            background-image:
+                linear-gradient(to right, rgba(99, 102, 241, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.12) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        input[type=range] {
+            accent-color: #10b981;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Специальные стили для красивой печати именного сертификата */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #printable-certificate, #printable-certificate * {
+                visibility: visible !important;
+            }
+            #printable-certificate {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 32px !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border: 8px double #4f46e5 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ И ПРОГРЕССА -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Логотип портала -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('theory')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white shadow-lg">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M4 20h16L4 4v16z" stroke-linejoin="round"/>
+                        <path d="M4 15h5v5" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">Прямоугольный<span class="text-emerald-500">△</span>PRO</span>
+                        <span class="hidden md:inline-block text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">Геометрия 7–9 класс</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-400 hidden sm:block">Учебник с картинами • Экзамен 20 задач • Квиз • Решатель</p>
+                </div>
+            </div>
+
+            <!-- Панель ранга, опыта XP и кнопки сертификата -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-xl">
+                    <span id="rank-icon" class="text-lg">📐</span>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="rank-title" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Ученик Пифагора</span>
+                            <span id="xp-badge" class="text-[10px] font-mono font-black bg-emerald-500 text-slate-950 px-1.5 py-0.2 rounded">0 XP</span>
+                        </div>
+                        <div class="w-24 sm:w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden mt-1">
+                            <div id="xp-progress" class="h-full bg-gradient-to-r from-emerald-400 to-indigo-500 transition-all duration-300" style="width: 8%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('tools')" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-extrabold transition" title="Открыть именной сертификат и решатель">
+                    <span>🏅</span> Сертификат
+                </button>
+
+                <button onclick="toggleSound()" id="btn-sound" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Звук">
+                    🔊
+                </button>
+                <button onclick="toggleTheme()" id="btn-theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Сменить тему">
+                    ☀️
+                </button>
+            </div>
+        </div>
+
+        <!-- ГЛАВНОЕ МЕНЮ ВКЛАДОК -->
+        <nav class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2">
+                <button onclick="switchTab('theory')" data-tab="theory" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-sm whitespace-nowrap transition bg-emerald-600 text-white shadow-sm">
+                    <span>🖼️</span> 1. Объяснение с картинами
+                </button>
+                <button onclick="switchTab('exam')" data-tab="exam" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-sm whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
+                    <span>📝</span> 2. Экзамен (20 задач с картинами)
+                </button>
+                <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-sm whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
+                    <span>⚡</span> 3. Квиз с тестами
+                </button>
+                <button onclick="switchTab('tools')" data-tab="tools" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-sm whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">
+                    <span>✨</span> 4. Решатель, Блиц и Сертификат
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ОСНОВНАЯ ОБЛАСТЬ КОНТЕНТА -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 1: ОБЪЯСНЕНИЕ С КАРТИНАМИ (ЛАБОРАТОРИЯ + УЧЕБНИК)              -->
+        <!-- ===================================================================== -->
+        <section id="tab-theory" class="tab-panel animate-fade-up space-y-8">
+            
+            <!-- ЖИВАЯ ИНТЕРАКТИВНАЯ SVG-ЛАБОРАТОРИЯ -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Интерактивный чертёж в реальном времени</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Живая лаборатория прямоугольного треугольника</h2>
+                    </div>
+                    <!-- Быстрые пресеты -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setLabSides(3, 4)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:scale-105 transition">Тройка 3-4-5</button>
+                        <button onclick="setLabSides(5, 12)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 hover:scale-105 transition">Тройка 5-12-13</button>
+                        <button onclick="setLabSides(8, 15)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30 hover:scale-105 transition">Тройка 8-15-17</button>
+                        <button onclick="setLabSides(6, 6)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:scale-105 transition">45°-45°-90°</button>
+                        <button onclick="setLabSides(5, 8.66)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:scale-105 transition">30°-60°-90°</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Холст с SVG -->
+                    <div class="lg:col-span-7 blueprint-grid p-4 sm:p-6 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 min-h-[360px]">
+                        <div id="lab-svg-box" class="w-full max-w-[460px] flex items-center justify-center"></div>
+                        <p id="lab-layer-caption" class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-3 text-center">
+                            Включайте визуальные слои справа, чтобы увидеть доказательства теорем прямо на чертеже!
+                        </p>
+                    </div>
+
+                    <!-- Панель управления -->
+                    <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-400">Измените длины катетов:</h3>
+                            <div>
+                                <div class="flex justify-between text-sm font-extrabold mb-1">
+                                    <span class="text-rose-600 dark:text-rose-400">Катет a (вертикальный BC):</span>
+                                    <span id="lab-a-val" class="font-mono">6</span>
+                                </div>
+                                <input type="range" id="lab-a" min="3" max="15" step="0.5" value="6" oninput="updateLab()" class="w-full cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-extrabold mb-1">
+                                    <span class="text-emerald-600 dark:text-emerald-400">Катет b (горизонтальный AC):</span>
+                                    <span id="lab-b-val" class="font-mono">8</span>
+                                </div>
+                                <input type="range" id="lab-b" min="3" max="16" step="0.5" value="8" oninput="updateLab()" class="w-full cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Визуальные слои доказательств -->
+                        <div>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-400 mb-2.5">Визуальные слои (Схемы и доказательства):</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-extrabold">
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/80">
+                                    <input type="checkbox" id="chk-pythagoras" onchange="updateLab()" class="rounded text-emerald-500">
+                                    <span class="text-indigo-600 dark:text-indigo-400">🟥 Квадраты Пифагора (a²+b²=c²)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/80">
+                                    <input type="checkbox" id="chk-altitude" onchange="updateLab()" class="rounded text-emerald-500">
+                                    <span class="text-amber-600 dark:text-amber-400">📏 Высота h и проекции a_c, b_c</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/80">
+                                    <input type="checkbox" id="chk-circum" onchange="updateLab()" class="rounded text-emerald-500">
+                                    <span class="text-sky-600 dark:text-sky-400">⭕ Медиана m_c и описанная R</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/80">
+                                    <input type="checkbox" id="chk-inscribed" onchange="updateLab()" class="rounded text-emerald-500">
+                                    <span class="text-teal-600 dark:text-teal-400">🟢 Вписанная окружность r</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Живая сводка расчётов -->
+                        <div class="bg-slate-100 dark:bg-slate-800/80 rounded-2xl p-3.5 grid grid-cols-3 gap-2 text-center border border-slate-200 dark:border-slate-700 font-mono">
+                            <div>
+                                <div class="text-[10px] font-sans font-bold text-slate-400">Гипотенуза c</div>
+                                <div id="lab-c-out" class="font-black text-sm text-indigo-600 dark:text-indigo-400">10.00</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-sans font-bold text-slate-400">Острые углы</div>
+                                <div id="lab-ang-out" class="font-black text-sm">36.9° / 53.1°</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-sans font-bold text-slate-400">Площадь S</div>
+                                <div id="lab-area-out" class="font-black text-sm text-emerald-600 dark:text-emerald-400">24.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 ИЛЛЮСТРИРОВАННЫХ КАРТОЧЕК ПРАВИЛ И ТЕОРЕМ С КАРТИНАМИ -->
+            <div>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-1">Полный конспект правил и теорем с картинами</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mb-5">Изучите все 6 ключевых блоков перед сдачей Экзамена на 20 задач.</p>
+
+                <div id="theory-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточки генерируются через JS с детальными SVG-иллюстрациями -->
+                </div>
+            </div>
+
+            <!-- ТАБЛИЦЫ ПИФАГОРОВЫХ ТРОЕК И ТРИГОНОМЕТРИИ -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Пифагоровы тройки -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-lg font-black mb-1 flex items-center gap-2"><span>🔥</span> Шпаргалка: Главные Пифагоровы тройки</h3>
+                    <p class="text-xs text-slate-400 mb-4">Запомните эти тройки чисел (a, b, c) — они позволяют решать 70% задач устно без корней!</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-center border-collapse font-mono">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans text-xs">
+                                    <th class="p-2.5 rounded-tl-xl">Название</th>
+                                    <th class="p-2.5">Катет a</th>
+                                    <th class="p-2.5">Катет b</th>
+                                    <th class="p-2.5">Гипотенуза c</th>
+                                    <th class="p-2.5 rounded-tr-xl">Кратные (×2)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr><td class="p-2.5 font-sans font-bold text-emerald-600 dark:text-emerald-400">Египетский</td><td>3</td><td>4</td><td class="font-black">5</td><td class="text-slate-400">6, 8, 10</td></tr>
+                                <tr><td class="p-2.5 font-sans font-bold">Классическая</td><td>5</td><td>12</td><td class="font-black">13</td><td class="text-slate-400">10, 24, 26</td></tr>
+                                <tr><td class="p-2.5 font-sans font-bold">ОГЭ / ЕГЭ</td><td>8</td><td>15</td><td class="font-black">17</td><td class="text-slate-400">16, 30, 34</td></tr>
+                                <tr><td class="p-2.5 font-sans font-bold">Продвинутая</td><td>7</td><td>24</td><td class="font-black">25</td><td class="text-slate-400">14, 48, 50</td></tr>
+                                <tr><td class="p-2.5 font-sans font-bold">Олимпиадная</td><td>9</td><td>40</td><td class="font-black">41</td><td class="text-slate-400">18, 80, 82</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Таблица значений sin, cos, tg -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-lg font-black mb-1 flex items-center gap-2"><span>📐</span> Таблица тригонометрических значений</h3>
+                    <p class="text-xs text-slate-400 mb-4">Значения синуса, косинуса, тангенса и котангенса для основных углов.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-center border-collapse font-mono">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans text-xs">
+                                    <th class="p-2.5 rounded-tl-xl">Функция</th>
+                                    <th class="p-2.5 text-amber-600 dark:text-amber-400">30°</th>
+                                    <th class="p-2.5 text-emerald-600 dark:text-emerald-400">45°</th>
+                                    <th class="p-2.5 text-indigo-600 dark:text-indigo-400 rounded-tr-xl">60°</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr><td class="p-2.5 font-bold">sin α</td><td>1/2 (0.5)</td><td>√2 / 2</td><td>√3 / 2</td></tr>
+                                <tr><td class="p-2.5 font-bold">cos α</td><td>√3 / 2</td><td>√2 / 2</td><td>1/2 (0.5)</td></tr>
+                                <tr><td class="p-2.5 font-bold">tg α</td><td>1 / √3</td><td class="font-black text-emerald-500">1</td><td>√3</td></tr>
+                                <tr><td class="p-2.5 font-bold">ctg α</td><td>√3</td><td class="font-black text-emerald-500">1</td><td>1 / √3</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 2: ЭКЗАМЕН НА 20 ЗАДАЧ С КАРТИНАМИ                            -->
+        <!-- ===================================================================== -->
+        <section id="tab-exam" class="tab-panel hidden animate-fade-up space-y-6">
+            
+            <!-- Верхняя панель экзамена (навигация 1..20, таймер, кнопка сдачи) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-md space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-black">Итоговый экзамен: 20 задач с картинами</h2>
+                            <span id="exam-status-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">В процессе</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Решите все 20 задач по порядку или в любом порядке, затем завершите экзамен для получения оценки и сертификата.</p>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs sm:text-sm font-black">
+                            ⏱️ <span id="exam-timer">00:00</span>
+                        </div>
+                        <button id="btn-finish-exam" onclick="finishExam()" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2 rounded-xl text-xs sm:text-sm">
+                            🏁 Завершить и оценить
+                        </button>
+                        <button id="btn-restart-exam" onclick="resetExam()" class="hidden btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-black px-4 py-2 rounded-xl text-xs sm:text-sm">
+                            🔄 Начать заново
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Сетка кнопок номеров 1–20 -->
+                <div id="exam-nav-grid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+                    <!-- 20 кнопок генерируются JS -->
+                </div>
+            </div>
+
+            <!-- Карточка текущей задачи экзамена -->
+            <div id="exam-workspace" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Левая колонка: Уникальный SVG чертёж -->
+                <div class="lg:col-span-5 blueprint-grid p-5 sm:p-6 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 relative min-h-[310px]">
+                    <span id="exam-q-level" class="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider bg-white/90 dark:bg-slate-800/90 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+                        Уровень: Базовый
+                    </span>
+                    <div id="exam-svg-container" class="w-full max-w-[330px] flex items-center justify-center"></div>
+                </div>
+
+                <!-- Правая колонка: Условие, ввод ответа, проверка и разбор -->
+                <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span id="exam-q-num" class="text-xs font-black uppercase text-emerald-600 dark:text-emerald-400">Задача №1 из 20</span>
+                            <span id="exam-q-topic" class="text-xs font-bold text-slate-400">Теорема Пифагора</span>
+                        </div>
+                        <h3 id="exam-q-text" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug mb-5">
+                            Загрузка условия...
+                        </h3>
+
+                        <!-- Поле ввода ответа -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
+                            <div class="relative flex-grow">
+                                <input type="text" id="exam-answer-input" placeholder="Введите числовой ответ (например: 12 или 4.5)" 
+                                       onkeydown="if(event.key==='Enter') checkExamSingleTask()"
+                                       class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 outline-none font-mono font-black text-base">
+                            </div>
+                            <button id="btn-check-task" onclick="checkExamSingleTask()" class="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-black px-6 py-3.5 rounded-2xl text-sm whitespace-nowrap">
+                                Ответить ✓
+                            </button>
+                        </div>
+
+                        <!-- Блок результата проверки и пошагового решения -->
+                        <div id="exam-solution-box" class="hidden rounded-2xl p-4 border text-sm animate-fade-up space-y-2">
+                            <div id="exam-sol-status" class="font-black text-base"></div>
+                            <div id="exam-sol-steps" class="text-slate-700 dark:text-slate-200 space-y-1 leading-relaxed"></div>
+                        </div>
+                    </div>
+
+                    <!-- Навигация Предыдущая / Следующая задача -->
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="prevExamTask()" id="btn-exam-prev" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-extrabold text-xs sm:text-sm transition">
+                            ← Предыдущая
+                        </button>
+                        <button onclick="nextExamTask()" id="btn-exam-next" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+                            Следующая задача →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИТОГОВЫЙ ОТЧЁТ ПО ЭКЗАМЕНУ (показывается после нажатия "Завершить") -->
+            <div id="exam-summary-panel" class="hidden space-y-6 animate-fade-up">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl text-center">
+                    <div id="exam-grade-emoji" class="text-6xl mb-3">🏆</div>
+                    <h3 class="text-2xl sm:text-3xl font-black mb-1">Результаты экзамена</h3>
+                    <p id="exam-grade-comment" class="text-slate-500 dark:text-slate-400 text-sm mb-6">Отличная работа!</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-6">
+                        <div class="bg-emerald-500/10 border border-emerald-500/20 p-3.5 rounded-2xl">
+                            <div class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Решено верно</div>
+                            <div id="exam-res-correct" class="text-2xl font-black">18 / 20</div>
+                        </div>
+                        <div class="bg-indigo-500/10 border border-indigo-500/20 p-3.5 rounded-2xl">
+                            <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase">Оценка</div>
+                            <div id="exam-res-mark" class="text-2xl font-black text-indigo-600 dark:text-indigo-400">5 (Отлично)</div>
+                        </div>
+                        <div class="bg-amber-500/10 border border-amber-500/20 p-3.5 rounded-2xl">
+                            <div class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase">Награда XP</div>
+                            <div id="exam-res-xp" class="text-2xl font-black text-amber-600 dark:text-amber-400">+360 XP</div>
+                        </div>
+                        <div class="bg-slate-100 dark:bg-slate-800 p-3.5 rounded-2xl">
+                            <div class="text-[11px] font-bold text-slate-400 uppercase">Время работы</div>
+                            <div id="exam-res-time" class="text-2xl font-black">06:40</div>
+                        </div>
+                    </div>
+
+                    <button onclick="switchTab('tools')" class="btn-3d bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-6 py-3.5 rounded-2xl text-sm">
+                        🏅 Получить и распечатать именной сертификат для учителя
+                    </button>
+                </div>
+
+                <!-- Полный список всех 20 задач с решениями -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <h4 class="text-lg font-black mb-4">📋 Полный разбор всех 20 задач экзамена</h4>
+                    <div id="exam-full-review" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 3: КВИЗ С ТЕСТАМИ (ВИКТОРИНА С КАРТИНАМИ И КОМБО)             -->
+        <!-- ===================================================================== -->
+        <section id="tab-quiz" class="tab-panel hidden animate-fade-up max-w-3xl mx-auto">
+            
+            <!-- Стартовый экран квиза -->
+            <div id="quiz-start-card" class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xl text-center">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+                    ⚡
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black mb-2">Большой Квиз по прямоугольным треугольникам</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                    15 тестовых вопросов с чертежами, теоремами, ловушками и тригонометрией. Собирайте комбо за серию правильных ответов и используйте подсказку «50/50»!
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 mb-7 text-xs font-extrabold">
+                    <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✓ 15 вопросов с картинами</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">🔥 Комбо-множитель очков</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">💡 Подсказка 50/50</span>
+                </div>
+                <button onclick="startQuiz()" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-black px-8 py-4 rounded-2xl text-base">
+                    🚀 Начать Квиз
+                </button>
+            </div>
+
+            <!-- Активный экран квиза -->
+            <div id="quiz-play-card" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                <!-- Верхняя панель квиза -->
+                <div class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-q-counter" class="text-xs font-black bg-indigo-600 text-white px-2.5 py-1 rounded-lg">1 / 15</span>
+                        <span id="quiz-combo-pill" class="text-xs font-black bg-amber-500/20 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-lg">🔥 Комбо x1</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-5050" onclick="useQuiz5050()" class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-black transition">
+                            50 / 50 (1)
+                        </button>
+                        <span id="quiz-score-pill" class="font-mono text-xs font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-lg">0 очков</span>
+                    </div>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800">
+                    <div id="quiz-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 6%"></div>
+                </div>
+
+                <div class="p-5 sm:p-7">
+                    <!-- Чертёж к вопросу (если есть) -->
+                    <div id="quiz-svg-wrap" class="hidden blueprint-grid rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-5 flex items-center justify-center">
+                        <div id="quiz-svg-container" class="w-full max-w-[300px]"></div>
+                    </div>
+
+                    <h3 id="quiz-question-title" class="text-lg sm:text-xl font-black mb-5 leading-snug">Вопрос...</h3>
+
+                    <!-- 4 кнопки вариантов -->
+                    <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+                    <!-- Комментарий после ответа -->
+                    <div id="quiz-explain-box" class="hidden rounded-2xl p-4 border text-sm mb-4 animate-fade-up"></div>
+
+                    <button id="quiz-next-btn" onclick="nextQuizStep()" class="hidden w-full btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3.5 rounded-2xl text-sm">
+                        Следующий вопрос →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Итог квиза -->
+            <div id="quiz-end-card" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-9 border border-slate-200 dark:border-slate-800 shadow-xl text-center animate-fade-up">
+                <div class="text-6xl mb-3">🎉</div>
+                <h2 class="text-2xl sm:text-3xl font-black mb-2">Квиз пройден!</h2>
+                <p id="quiz-end-sub" class="text-slate-500 dark:text-slate-400 text-sm mb-6">Отличный результат!</p>
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+                    <div class="bg-emerald-500/10 p-3 rounded-2xl">
+                        <div class="text-[10px] font-bold text-emerald-500 uppercase">Верно</div>
+                        <div id="quiz-end-correct" class="text-xl font-black">12 / 15</div>
+                    </div>
+                    <div class="bg-amber-500/10 p-3 rounded-2xl">
+                        <div class="text-[10px] font-bold text-amber-500 uppercase">Очки</div>
+                        <div id="quiz-end-points" class="text-xl font-black text-amber-500">1450</div>
+                    </div>
+                    <div class="bg-indigo-500/10 p-3 rounded-2xl">
+                        <div class="text-[10px] font-bold text-indigo-500 uppercase">Опыт XP</div>
+                        <div id="quiz-end-xp" class="text-xl font-black text-indigo-500">+180 XP</div>
+                    </div>
+                </div>
+                <button onclick="startQuiz()" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-black px-7 py-3.5 rounded-2xl text-sm">
+                    🔄 Сыграть ещё раз
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 4: ФИШКИ ДЛЯ УЧИТЕЛЯ (РЕШАТЕЛЬ, БЛИЦ-ТРОЙКИ, СЕРТИФИКАТ)     -->
+        <!-- ===================================================================== -->
+        <section id="tab-tools" class="tab-panel hidden animate-fade-up space-y-8">
+            
+            <!-- 1. УМНЫЙ ОФОРМИТЕЛЬ ЗАДАЧ "ДАНО -> РЕШЕНИЕ" -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-emerald-600 p-5 sm:p-6 text-white">
+                    <span class="text-xs font-black uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">Помощник для тетради и доски</span>
+                    <h2 class="text-xl sm:text-2xl font-black mt-2">Умный Решатель «Дано → Найти → Решение»</h2>
+                    <p class="text-indigo-100 text-sm">Введите любые 2 известных элемента прямоугольного треугольника (∠C = 90°) — система построит чертёж и оформит полное решение по школьным стандартам!</p>
+                </div>
+
+                <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-black uppercase text-slate-400 mb-1">Что известно по условию?</label>
+                            <select id="rt-solver-mode" onchange="updateRTSolverFields()" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                <option value="ab">Два катета (a и b)</option>
+                                <option value="ac">Катет a и гипотенуза c</option>
+                                <option value="aA">Катет a и противолежащий угол α (°)</option>
+                                <option value="cA">Гипотенуза c и острый угол α (°)</option>
+                            </select>
+                        </div>
+
+                        <div id="rt-solver-inputs" class="grid grid-cols-2 gap-3"></div>
+
+                        <button onclick="runRTSolver()" class="w-full btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 rounded-2xl text-sm">
+                            📐 Построить чертёж и оформить решение
+                        </button>
+
+                        <div id="rt-solver-err" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 text-xs font-bold"></div>
+
+                        <div class="blueprint-grid rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center min-h-[210px]">
+                            <div id="rt-solver-svg" class="w-full max-w-[280px]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Тетрадный лист с оформлением -->
+                    <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm space-y-3" id="rt-solver-output">
+                        <!-- Заполняется JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. МИНИ-ИГРА НА СКОРОСТЬ "ПОЙМАЙ ПИФАГОРОВУ ТРОЙКУ" + 3. ИМЕННОЙ СЕРТИФИКАТ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Блиц-игра для разминки у доски -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-black uppercase text-amber-500">Разминка на скорость (45 сек)</span>
+                        <h3 class="text-xl font-black mt-1 mb-2">⚡ Поймай Пифагорову тройку</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Определите за секунды: является ли треугольник с указанными сторонами прямоугольным (выполняется ли a² + b² = c²)?</p>
+
+                        <div id="blitz-box" class="bg-slate-100 dark:bg-slate-800 rounded-2xl p-5 text-center border border-slate-200 dark:border-slate-700 mb-4">
+                            <div class="flex justify-between text-xs font-extrabold text-slate-400 mb-3">
+                                <span id="blitz-timer">⏱️ 45 сек</span>
+                                <span id="blitz-score">Счёт: 0</span>
+                            </div>
+                            <div id="blitz-triple-display" class="font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 my-4">
+                                Стороны: 3, 4, 5
+                            </div>
+                            <div id="blitz-controls" class="hidden grid grid-cols-2 gap-3 mt-4">
+                                <button onclick="answerBlitz(true)" class="btn-3d bg-emerald-600 text-white font-black py-3 rounded-xl text-sm">✅ Прямоугольный</button>
+                                <button onclick="answerBlitz(false)" class="btn-3d bg-rose-600 text-white font-black py-3 rounded-xl text-sm">❌ Нет</button>
+                            </div>
+                            <button id="btn-start-blitz" onclick="startBlitzGame()" class="btn-3d bg-amber-500 text-slate-950 font-black px-6 py-3 rounded-xl text-sm">
+                                Старт!
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 text-center">Отлично подходит для быстрой проверки устного счёта на уроке!</p>
+                </div>
+
+                <!-- Генератор именного сертификата для учительницы -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-lg space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-black uppercase text-emerald-500">Отчёт об успеваемости</span>
+                            <h3 class="text-xl font-black">🏅 Именной сертификат ученика</h3>
+                        </div>
+                        <button onclick="window.print()" class="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                            🖨️ Распечатать / PDF
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="cert-name-input" oninput="updateCertificate()" placeholder="Введите Фамилию и Имя ученика" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <input type="text" id="cert-class-input" oninput="updateCertificate()" placeholder="Класс (например: 8 «А» класс)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                    </div>
+
+                    <!-- Сам бланк сертификата (выводится на печать целиком) -->
+                    <div id="printable-certificate" class="rounded-2xl p-6 bg-gradient-to-br from-slate-50 via-white to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/60 border-4 border-double border-indigo-500/60 text-center space-y-3 relative">
+                        <div class="text-xs font-black uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">Образовательный портал «Прямоугольный△PRO»</div>
+                        <h4 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">СЕРТИФИКАТ</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">настоящим подтверждается, что</p>
+                        <div id="cert-student-name" class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 border-b-2 border-dashed border-slate-300 dark:border-slate-700 pb-1 max-w-md mx-auto">
+                            Ученик(ца) 8 класса
+                        </div>
+                        <div id="cert-student-class" class="text-xs font-bold text-slate-500">8 класс</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto">
+                            успешно изучил(а) теорию, формулы и выполнил(а) аттестационную работу по теме <b>«Прямоугольный треугольник»</b>.
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4 pt-2 font-mono text-xs sm:text-sm">
+                            <div class="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+                                Результат экзамена: <b id="cert-exam-score">Не сдан (0/20)</b>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                                Оценка: <b id="cert-exam-grade">—</b>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                                Ранг: <b id="cert-rank">Ученик Пифагора</b>
+                            </div>
+                        </div>
+                        <div class="pt-3 flex items-center justify-between text-[11px] text-slate-400">
+                            <span id="cert-date">Дата: 10.12.2026</span>
+                            <span class="font-black text-indigo-600 dark:text-indigo-400">ПЕЧАТЬ: ПРОВЕРЕНО АВТОМАТИЧЕСКИ ✓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-400">
+        Прямоугольный△PRO • Интерактивный учебник, Экзамен на 20 задач с картинами и Квиз • Работает автономно в браузере
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- ПОЛНЫЙ JAVASCRIPT КОД: ЛАБОРАТОРИЯ, УЧЕБНИК, 20 ЗАДАЧ, КВИЗ, РЕШАТЕЛЬ     -->
+    <!-- ========================================================================= -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 1. ГЛОБАЛЬНОЕ СОСТОЯНИЕ И ЗВУКИ
+        // -------------------------------------------------------------------------
+        const appState = {
+            xp: 0,
+            sound: true,
+            dark: true,
+            lastExamScore: null,
+            lastExamGrade: null
+        };
+
+        const RANKS = [
+            { min: 0, title: 'Ученик Пифагора', icon: '📐' },
+            { min: 150, title: 'Знаток Катетов', icon: '🧭' },
+            { min: 350, title: 'Покоритель Гипотенуз', icon: '📏' },
+            { min: 650, title: 'Мастер Тригонометрии', icon: '🏛️' },
+            { min: 1000, title: 'Магистр Геометрии', icon: '👑' }
+        ];
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem('rightTrianglePro_v1');
+                if (raw) Object.assign(appState, JSON.parse(raw));
+            } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.dark);
+            document.getElementById('btn-theme').textContent = appState.dark ? '☀️' : '🌙';
+            document.getElementById('btn-sound').textContent = appState.sound ? '🔊' : '🔇';
+            updateRankUI();
+            updateCertificate();
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem('rightTrianglePro_v1', JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        function addXP(pts) {
+            appState.xp += pts;
+            saveAppState();
+            updateRankUI();
+            updateCertificate();
+        }
+
+        function updateRankUI() {
+            let cur = RANKS[0], next = RANKS[RANKS.length - 1];
+            for (let i = 0; i < RANKS.length; i++) {
+                if (appState.xp >= RANKS[i].min) {
+                    cur = RANKS[i];
+                    next = RANKS[i + 1] || { min: cur.min + 400 };
+                }
+            }
+            const pct = Math.min(100, Math.round(((appState.xp - cur.min) / (next.min - cur.min)) * 100));
+            document.getElementById('rank-icon').textContent = cur.icon;
+            document.getElementById('rank-title').textContent = cur.title;
+            document.getElementById('xp-badge').textContent = `${appState.xp} XP`;
+            document.getElementById('xp-progress').style.width = `${Math.max(8, pct)}%`;
+        }
+
+        function toggleTheme() {
+            appState.dark = !appState.dark;
+            document.documentElement.classList.toggle('dark', appState.dark);
+            document.getElementById('btn-theme').textContent = appState.dark ? '☀️' : '🌙';
+            saveAppState();
+            updateLab();
+        }
+
+        function toggleSound() {
+            appState.sound = !appState.sound;
+            document.getElementById('btn-sound').textContent = appState.sound ? '🔊' : '🔇';
+            saveAppState();
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (!appState.sound) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'ok') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now); osc.stop(now + 0.35);
+                } else if (type === 'err') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.linearRampToValueAtTime(135, now + 0.25);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now); osc.stop(now + 0.28);
+                } else if (type === 'fanfare') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.3);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.start(now); osc.stop(now + 0.55);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(460, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now); osc.stop(now + 0.05);
+                }
+            } catch (e) {}
+        }
+
+        function switchTab(tab) {
+            playSound('click');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                if (b.dataset.tab === tab) {
+                    b.className = 'nav-btn flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-sm whitespace-nowrap transition bg-emerald-600 text-white shadow-sm';
+                } else {
+                    b.className = 'nav-btn flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-sm whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800';
+                }
+            });
+        }
+
+        // -------------------------------------------------------------------------
+        // 2. ВКЛАДКА 1: ЖИВАЯ ЛАБОРАТОРИЯ И 6 КАРТОЧЕК ТЕОРИИ С КАРТИНАМИ
+        // -------------------------------------------------------------------------
+        function setLabSides(a, b) {
+            playSound('click');
+            document.getElementById('lab-a').value = a;
+            document.getElementById('lab-b').value = b;
+            updateLab();
+        }
+
+        function updateLab() {
+            const a = parseFloat(document.getElementById('lab-a').value);
+            const b = parseFloat(document.getElementById('lab-b').value);
+            const c = Math.hypot(a, b);
+            const angA = (Math.atan2(a, b) * 180) / Math.PI;
+            const angB = 90 - angA;
+            const area = (a * b) / 2;
+
+            document.getElementById('lab-a-val').textContent = a;
+            document.getElementById('lab-b-val').textContent = b;
+            document.getElementById('lab-c-out').textContent = c.toFixed(2);
+            document.getElementById('lab-ang-out').textContent = `${angA.toFixed(1)}° / ${angB.toFixed(1)}°`;
+            document.getElementById('lab-area-out').textContent = area.toFixed(2);
+
+            const showPyth = document.getElementById('chk-pythagoras').checked;
+            const showAlt = document.getElementById('chk-altitude').checked;
+            const showCirc = document.getElementById('chk-circum').checked;
+            const showInsc = document.getElementById('chk-inscribed').checked;
+
+            // Масштабирование чертежа под центр SVG 440x320
+            const scale = showPyth ? 9.5 : 13.5;
+            const Cx = showPyth ? 155 : 110;
+            const Cy = showPyth ? 200 : 240;
+            const Ax = Cx + b * scale, Ay = Cy;
+            const Bx = Cx, By = Cy - a * scale;
+
+            let extraSvg = '';
+            const captionParts = [];
+
+            // Слой 1: Квадраты Пифагора
+            if (showPyth) {
+                const aPx = a * scale, bPx = b * scale;
+                // Вектор гипотенузы от B(Bx,By) к A(Ax,Ay): dx = bPx, dy = aPx. Нормаль наружу: (aPx, -bPx)
+                const P1x = Bx + aPx, P1y = By - bPx;
+                const P2x = Ax + aPx, P2y = Ay - bPx;
+                extraSvg += `
+                    <!-- Квадрат на катете a -->
+                    <rect x="${Cx - aPx}" y="${By}" width="${aPx}" height="${aPx}" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-width="1.8"/>
+                    <text x="${Cx - aPx/2}" y="${By + aPx/2 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#f43f5e">a²=${(a*a).toFixed(0)}</text>
+                    <!-- Квадрат на катете b -->
+                    <rect x="${Cx}" y="${Cy}" width="${bPx}" height="${bPx}" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.8"/>
+                    <text x="${Cx + bPx/2}" y="${Cy + bPx/2 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#10b981">b²=${(b*b).toFixed(0)}</text>
+                    <!-- Квадрат на гипотенузе c -->
+                    <polygon points="${Bx},${By} ${Ax},${Ay} ${P2x},${P2y} ${P1x},${P1y}" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>
+                    <text x="${(Bx+P2x)/2}" y="${(By+P2y)/2 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#6366f1">c²=${(c*c).toFixed(0)}</text>
+                `;
+                captionParts.push(`Теорема Пифагора: ${(a*a).toFixed(1)} + ${(b*b).toFixed(1)} = ${(c*c).toFixed(1)}`);
+            }
+
+            // Слой 2: Высота к гипотенузе и проекции
+            if (showAlt) {
+                const h = (a * b) / c;
+                const ac = (a * a) / c;
+                const ratio = ac / c;
+                const Hx = Bx + (Ax - Bx) * ratio;
+                const Hy = By + (Ay - By) * ratio;
+                extraSvg += `
+                    <line x1="${Cx}" y1="${Cy}" x2="${Hx}" y2="${Hy}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <circle cx="${Hx}" cy="${Hy}" r="3.5" fill="#f59e0b"/>
+                    <text x="${(Cx+Hx)/2 - 8}" y="${(Cy+Hy)/2 - 4}" font-size="11" font-weight="900" fill="#f59e0b">h=${h.toFixed(2)}</text>
+                `;
+                captionParts.push(`Высота h = ab/c = ${h.toFixed(2)}`);
+            }
+
+            // Слой 3: Описанная окружность и медиана к гипотенузе
+            if (showCirc) {
+                const Mx = (Ax + Bx) / 2, My = (Ay + By) / 2;
+                const R = (c * scale) / 2;
+                extraSvg += `
+                    <circle cx="${Mx}" cy="${My}" r="${R}" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-dasharray="5 4"/>
+                    <line x1="${Cx}" y1="${Cy}" x2="${Mx}" y2="${My}" stroke="#0ea5e9" stroke-width="2.2"/>
+                    <circle cx="${Mx}" cy="${My}" r="4" fill="#0ea5e9"/>
+                    <text x="${Mx + 8}" y="${My - 6}" font-size="11" font-weight="800" fill="#0ea5e9">R=m=${(c/2).toFixed(2)}</text>
+                `;
+                captionParts.push(`Медиана m_c = R = c/2 = ${(c/2).toFixed(2)}`);
+            }
+
+            // Слой 4: Вписанная окружность
+            if (showInsc) {
+                const r = (a + b - c) / 2;
+                const rPx = r * scale;
+                const Ix = Cx + rPx, Iy = Cy - rPx;
+                extraSvg += `
+                    <circle cx="${Ix}" cy="${Iy}" r="${rPx}" fill="rgba(20,184,166,0.16)" stroke="#14b8a6" stroke-width="2"/>
+                    <line x1="${Ix}" y1="${Iy}" x2="${Ix}" y2="${Cy}" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <text x="${Ix + 4}" y="${Iy + rPx/2 + 3}" font-size="10" font-weight="800" fill="#14b8a6">r=${r.toFixed(2)}</text>
+                `;
+                captionParts.push(`Вписанный радиус r = (a+b-c)/2 = ${r.toFixed(2)}`);
+            }
+
+            const txtCol = appState.dark ? '#f1f5f9' : '#0f172a';
+            document.getElementById('lab-svg-box').innerHTML = `
+                <svg viewBox="0 0 440 320" class="w-full h-auto overflow-visible">
+                    ${extraSvg}
+                    <polygon points="${Cx},${Cy} ${Ax},${Ay} ${Bx},${By}" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="3" stroke-linejoin="round"/>
+                    <polyline points="${Cx},${Cy-16} ${Cx+16},${Cy-16} ${Cx+16},${Cy}" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                    <circle cx="${Cx}" cy="${Cy}" r="4" fill="#10b981"/>
+                    <circle cx="${Ax}" cy="${Ay}" r="4" fill="#10b981"/>
+                    <circle cx="${Bx}" cy="${By}" r="4" fill="#10b981"/>
+
+                    <text x="${Cx - 16}" y="${Cy + 16}" font-size="13" font-weight="900" fill="${txtCol}">C (90°)</text>
+                    <text x="${Ax + 8}" y="${Ay + 5}" font-size="13" font-weight="900" fill="${txtCol}">A (${angA.toFixed(0)}°)</text>
+                    <text x="${Bx - 6}" y="${By - 10}" font-size="13" font-weight="900" fill="${txtCol}">B (${angB.toFixed(0)}°)</text>
+
+                    <text x="${Cx - 10}" y="${(Cy+By)/2}" text-anchor="end" font-size="13" font-weight="900" fill="#f43f5e">a=${a}</text>
+                    <text x="${(Cx+Ax)/2}" y="${Cy + 18}" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">b=${b}</text>
+                    <text x="${(Ax+Bx)/2 + 12}" y="${(Ay+By)/2 - 6}" font-size="13" font-weight="900" fill="#6366f1">c=${c.toFixed(2)}</text>
+                </svg>
+            `;
+
+            document.getElementById('lab-layer-caption').textContent = captionParts.length
+                ? captionParts.join('  •  ')
+                : 'Включайте визуальные слои справа, чтобы увидеть доказательства теорем прямо на чертеже!';
+        }
+
+        function renderTheoryCards() {
+            const cards = [
+                {
+                    num: 'Правило 1',
+                    title: 'Элементы и сумма острых углов',
+                    formula: '∠A + ∠B = 90°',
+                    text: 'Сторона напротив прямого угла (90°) называется <b>гипотенузой</b> (она всегда самая длинная). Две другие стороны — <b>катеты</b>. Сумма двух острых углов всегда равна 90°.',
+                    svg: `<polygon points="50,30 50,145 190,145" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.8"/>
+                          <polyline points="50,127 68,127 68,145" fill="none" stroke="#10b981" stroke-width="2"/>
+                          <text x="40" y="92" text-anchor="end" font-size="11" font-weight="800" fill="#f43f5e">Катет</text>
+                          <text x="120" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#10b981">Катет</text>
+                          <text x="132" y="80" font-size="11" font-weight="800" fill="#6366f1">Гипотенуза</text>`
+                },
+                {
+                    num: 'Правило 2',
+                    title: 'Теорема Пифагора',
+                    formula: 'c² = a² + b²',
+                    text: 'В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов. Отсюда катет можно найти по формуле: <span class="font-mono font-bold">a = √(c² − b²)</span>.',
+                    svg: `<polygon points="65,45 65,135 185,135" fill="rgba(99,102,241,0.16)" stroke="#6366f1" stroke-width="2.8"/>
+                          <rect x="30" y="45" width="35" height="90" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" stroke-width="1.5"/>
+                          <rect x="65" y="135" width="120" height="25" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.5"/>
+                          <text x="48" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#f43f5e">a²</text>
+                          <text x="125" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#10b981">b²</text>
+                          <text x="135" y="82" font-size="12" font-weight="900" fill="#6366f1">c² = a²+b²</text>`
+                },
+                {
+                    num: 'Правило 3',
+                    title: 'Особые углы: 30° и 45°',
+                    formula: 'a(30°) = c / 2  |  c(45°) = a√2',
+                    text: 'Катет, лежащий против угла в <b>30°</b>, равен половине гипотенузы. В равнобедренном прямоугольном треугольнике (углы <b>45°</b>) катеты равны, а гипотенуза в √2 раз больше катета.',
+                    svg: `<polygon points="45,45 45,145 205,145" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.8"/>
+                          <text x="35" y="100" text-anchor="end" font-size="12" font-weight="900" fill="#f43f5e">a</text>
+                          <text x="135" y="85" font-size="12" font-weight="900" fill="#6366f1">2a</text>
+                          <text x="165" y="137" font-size="12" font-weight="900" fill="#f59e0b">30°</text>`
+                },
+                {
+                    num: 'Правило 4',
+                    title: 'Тригонометрия острого угла',
+                    formula: 'sin α = a/c, cos α = b/c, tg α = a/b',
+                    text: '<b>Синус</b> — отношение противолежащего катета к гипотенузе; <b>косинус</b> — прилежащего к гипотенузе; <b>тангенс</b> — противолежащего катета к прилежащему.',
+                    svg: `<polygon points="50,35 50,145 195,145" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="2.8"/>
+                          <text x="38" y="95" text-anchor="end" font-size="11" font-weight="800" fill="#f43f5e">прот. (a)</text>
+                          <text x="122" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#10b981">прил. (b)</text>
+                          <text x="135" y="82" font-size="11" font-weight="800" fill="#6366f1">гип. (c)</text>
+                          <text x="165" y="137" font-size="12" font-weight="900" fill="#8b5cf6">α</text>`
+                },
+                {
+                    num: 'Правило 5',
+                    title: 'Высота и медиана к гипотенузе',
+                    formula: 'h² = a_c · b_c  |  m_c = R = c / 2',
+                    text: 'Квадрат высоты, проведённой к гипотенузе, равен произведению проекций катетов. А <b>медиана</b>, проведённая к гипотенузе, равна её половине и радиусу описанной окружности!',
+                    svg: `<polygon points="50,35 50,145 195,145" fill="rgba(14,165,233,0.12)" stroke="#0ea5e9" stroke-width="2.8"/>
+                          <line x1="50" y1="145" x2="122.5" y2="90" stroke="#0ea5e9" stroke-width="2.2"/>
+                          <line x1="50" y1="145" x2="96" y2="69" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+                          <text x="132" y="88" font-size="11" font-weight="800" fill="#0ea5e9">m = c/2</text>
+                          <text x="72" y="102" font-size="11" font-weight="800" fill="#f59e0b">h</text>`
+                },
+                {
+                    num: 'Правило 6',
+                    title: 'Площадь и вписанная окружность',
+                    formula: 'S = ½·a·b = ½·c·h  |  r = (a + b − c)/2',
+                    text: 'Площадь прямоугольного треугольника равна половине произведения катетов. Радиус вписанной окружности вычисляется как полуразность суммы катетов и гипотенузы.',
+                    svg: `<polygon points="55,30 55,145 190,145" fill="rgba(20,184,166,0.12)" stroke="#14b8a6" stroke-width="2.8"/>
+                          <circle cx="85" cy="115" r="30" fill="rgba(20,184,166,0.18)" stroke="#14b8a6" stroke-width="2"/>
+                          <text x="85" y="119" text-anchor="middle" font-size="12" font-weight="900" fill="#14b8a6">r</text>`
+                }
+            ];
+
+            document.getElementById('theory-cards-grid').innerHTML = cards.map(c => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${c.num}</span>
+                        </div>
+                        <h3 class="text-lg font-black mb-2">${c.title}</h3>
+                        <div class="blueprint-grid rounded-2xl border border-slate-200 dark:border-slate-800 my-2.5 flex items-center justify-center">
+                            <svg viewBox="0 0 230 175" class="w-48 h-36">${c.svg}</svg>
+                        </div>
+                        <div class="bg-slate-100 dark:bg-slate-800 rounded-xl p-2.5 font-mono font-black text-center text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 mb-3">
+                            ${c.formula}
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // -------------------------------------------------------------------------
+        // 3. ВКЛАДКА 2: ЭКЗАМЕН НА 20 УНИКАЛЬНЫХ ЗАДАЧ С КАРТИНАМИ
+        // -------------------------------------------------------------------------
+        const EXAM_20_TASKS = [
+            {
+                id: 1, level: 'Базовый', topic: 'Сумма острых углов',
+                text: 'В прямоугольном треугольнике ABC (∠C = 90°) острый угол A равен 37°. Найдите величину острого угла B (в градусах).',
+                answer: 53,
+                steps: ['1. Сумма двух острых углов прямоугольного треугольника равна 90°: ∠A + ∠B = 90°.', '2. ∠B = 90° − 37° = <b>53°</b>.'],
+                svg: `<polygon points="60,40 60,180 240,180" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="3"/>
+                      <polyline points="60,160 80,160 80,180" fill="none" stroke="#10b981" stroke-width="2"/>
+                      <text x="195" y="170" font-size="13" font-weight="800" fill="#10b981">37°</text>
+                      <text x="68" y="82" font-size="14" font-weight="900" fill="#f43f5e">x = ?</text>`
+            },
+            {
+                id: 2, level: 'Базовый', topic: 'Теорема Пифагора',
+                text: 'Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу c.',
+                answer: 10,
+                steps: ['1. По теореме Пифагора: c² = a² + b².', '2. c² = 6² + 8² = 36 + 64 = 100.', '3. c = √100 = <b>10</b>.'],
+                svg: `<polygon points="65,40 65,180 235,180" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="3"/>
+                      <polyline points="65,160 85,160 85,180" fill="none" stroke="#6366f1" stroke-width="2"/>
+                      <text x="52" y="115" text-anchor="end" font-size="14" font-weight="800" fill="#6366f1">6</text>
+                      <text x="150" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="#6366f1">8</text>
+                      <text x="162" y="105" font-size="15" font-weight="900" fill="#f43f5e">c = ?</text>`
+            },
+            {
+                id: 3, level: 'Базовый', topic: 'Теорема Пифагора',
+                text: 'Гипотенуза прямоугольного треугольника равна 13, а один из катетов равен 5. Найдите второй катет x.',
+                answer: 12,
+                steps: ['1. Из теоремы Пифагора выразим катет: x² = c² − a².', '2. x² = 13² − 5² = 169 − 25 = 144.', '3. x = √144 = <b>12</b>.'],
+                svg: `<polygon points="75,35 75,185 215,185" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="3"/>
+                      <polyline points="75,165 95,165 95,185" fill="none" stroke="#6366f1" stroke-width="2"/>
+                      <text x="60" y="115" text-anchor="end" font-size="15" font-weight="900" fill="#f43f5e">x = ?</text>
+                      <text x="145" y="203" text-anchor="middle" font-size="14" font-weight="800" fill="#6366f1">5</text>
+                      <text x="158" y="105" font-size="14" font-weight="800" fill="#6366f1">13</text>`
+            },
+            {
+                id: 4, level: 'Базовый', topic: 'Площадь треугольника',
+                text: 'Катеты прямоугольного треугольника равны 7 и 12. Найдите его площадь S.',
+                answer: 42,
+                steps: ['1. Площадь прямоугольного треугольника равна половине произведения катетов: S = ½ · a · b.', '2. S = ½ · 7 · 12 = 7 · 6 = <b>42</b>.'],
+                svg: `<polygon points="65,45 65,180 240,180" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="3"/>
+                      <polyline points="65,160 85,160 85,180" fill="none" stroke="#10b981" stroke-width="2"/>
+                      <text x="52" y="115" text-anchor="end" font-size="14" font-weight="800" fill="#10b981">7</text>
+                      <text x="152" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="#10b981">12</text>
+                      <text x="125" y="145" font-size="15" font-weight="900" fill="#f43f5e">S = ?</text>`
+            },
+            {
+                id: 5, level: 'Базовый', topic: 'Свойство угла 30°',
+                text: 'В прямоугольном треугольнике катет, лежащий против угла 30°, равен 9. Найдите гипотенузу c.',
+                answer: 18,
+                steps: ['1. Катет, лежащий против угла в 30°, равен половине гипотенузы.', '2. Значит гипотенуза в 2 раза больше этого катета: c = 9 · 2 = <b>18</b>.'],
+                svg: `<polygon points="55,55 55,185 255,185" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="3"/>
+                      <polyline points="55,165 75,165 75,185" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                      <text x="42" y="125" text-anchor="end" font-size="14" font-weight="800" fill="#f59e0b">9</text>
+                      <text x="205" y="175" font-size="13" font-weight="800" fill="#f59e0b">30°</text>
+                      <text x="165" y="110" font-size="15" font-weight="900" fill="#f43f5e">c = ?</text>`
+            },
+            {
+                id: 6, level: 'Базовый', topic: 'Свойство угла 30°',
+                text: 'Гипотенуза прямоугольного треугольника равна 24, а один из острых углов равен 60°. Найдите меньший катет x.',
+                answer: 12,
+                steps: ['1. Найдём второй острый угол: 90° − 60° = 30°.', '2. Меньший катет лежит напротив меньшего угла (30°), поэтому он равен половине гипотенузы: x = 24 / 2 = <b>12</b>.'],
+                svg: `<polygon points="75,35 75,185 215,185" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="3"/>
+                      <polyline points="75,165 95,165 95,185" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                      <text x="172" y="175" font-size="13" font-weight="800" fill="#f59e0b">60°</text>
+                      <text x="155" y="105" font-size="14" font-weight="800" fill="#f59e0b">24</text>
+                      <text x="145" y="203" text-anchor="middle" font-size="15" font-weight="900" fill="#f43f5e">x = ?</text>`
+            },
+            {
+                id: 7, level: 'Средний', topic: 'Равнобедренный прямоугольный',
+                text: 'В прямоугольном треугольнике один из острых углов равен 45°, а его площадь равна 32. Найдите длину катета a.',
+                answer: 8,
+                steps: ['1. Второй острый угол равен 90° − 45° = 45°, значит треугольник равнобедренный (a = b).', '2. Площадь S = ½ · a · a = a² / 2 = 32.', '3. Отсюда a² = 64, следовательно <b>a = 8</b>.'],
+                svg: `<polygon points="75,45 75,185 215,185" fill="rgba(14,165,233,0.15)" stroke="#0ea5e9" stroke-width="3"/>
+                      <polyline points="75,165 95,165 95,185" fill="none" stroke="#0ea5e9" stroke-width="2"/>
+                      <text x="175" y="175" font-size="13" font-weight="800" fill="#0ea5e9">45°</text>
+                      <text x="120" y="145" font-size="13" font-weight="800" fill="#0ea5e9">S = 32</text>
+                      <text x="60" y="115" text-anchor="end" font-size="15" font-weight="900" fill="#f43f5e">a = ?</text>`
+            },
+            {
+                id: 8, level: 'Средний', topic: 'Медиана к гипотенузе',
+                text: 'Катеты прямоугольного треугольника равны 9 и 12. Найдите длину медианы CM, проведённой к гипотенузе AB.',
+                answer: 7.5,
+                steps: ['1. Найдём гипотенузу AB по теореме Пифагора: AB = √(9² + 12²) = √(81 + 144) = √225 = 15.', '2. В прямоугольном треугольнике медиана к гипотенузе равна её половине: CM = 15 / 2 = <b>7.5</b>.'],
+                svg: `<polygon points="65,45 65,185 245,185" fill="rgba(14,165,233,0.12)" stroke="#0ea5e9" stroke-width="3"/>
+                      <line x1="65" y1="185" x2="155" y2="115" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3"/>
+                      <text x="52" y="115" text-anchor="end" font-size="14" font-weight="800" fill="#0ea5e9">9</text>
+                      <text x="155" y="203" text-anchor="middle" font-size="14" font-weight="800" fill="#0ea5e9">12</text>
+                      <text x="115" y="135" font-size="14" font-weight="900" fill="#f43f5e">CM = ?</text>`
+            },
+            {
+                id: 9, level: 'Средний', topic: 'Описанная окружность',
+                text: 'Катеты прямоугольного треугольника равны 8 и 15. Найдите радиус R окружности, описанной около этого треугольника.',
+                answer: 8.5,
+                steps: ['1. Найдём гипотенузу по теореме Пифагора: c = √(8² + 15²) = √(64 + 225) = √289 = 17.', '2. Центр описанной окружности прямоугольного треугольника лежит на середине гипотенузы, поэтому R = c / 2 = 17 / 2 = <b>8.5</b>.'],
+                svg: `<circle cx="150" cy="115" r="78" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+                      <polygon points="82,76 82,154 218,154" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="2.8"/>
+                      <text x="70" y="118" text-anchor="end" font-size="13" font-weight="800" fill="#0ea5e9">8</text>
+                      <text x="150" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="#0ea5e9">15</text>
+                      <text x="155" y="108" font-size="14" font-weight="900" fill="#f43f5e">R = ?</text>`
+            },
+            {
+                id: 10, level: 'Средний', topic: 'Вписанная окружность',
+                text: 'В прямоугольном треугольнике катеты равны 6 и 8, а гипотенуза равна 10. Найдите радиус r вписанной окружности.',
+                answer: 2,
+                steps: ['1. Используем формулу радиуса вписанной окружности для прямоугольного треугольника: r = (a + b − c) / 2.', '2. r = (6 + 8 − 10) / 2 = 4 / 2 = <b>2</b>.'],
+                svg: `<polygon points="65,45 65,185 245,185" fill="rgba(20,184,166,0.12)" stroke="#14b8a6" stroke-width="3"/>
+                      <circle cx="101" cy="149" r="36" fill="rgba(20,184,166,0.18)" stroke="#14b8a6" stroke-width="2"/>
+                      <text x="52" y="115" text-anchor="end" font-size="13" font-weight="800" fill="#14b8a6">6</text>
+                      <text x="155" y="203" text-anchor="middle" font-size="13" font-weight="800" fill="#14b8a6">8</text>
+                      <text x="165" y="108" font-size="13" font-weight="800" fill="#14b8a6">10</text>
+                      <text x="101" y="153" text-anchor="middle" font-size="14" font-weight="900" fill="#f43f5e">r=?</text>`
+            },
+            {
+                id: 11, level: 'Средний', topic: 'Тригонометрия: Синус',
+                text: 'В прямоугольном треугольнике ABC (∠C = 90°) катет BC = 7, а гипотенуза AB = 25. Найдите sin A (в виде десятичной дроби).',
+                answer: 0.28,
+                steps: ['1. Синус острого угла A равен отношению противолежащего катета BC к гипотенузе AB.', '2. sin A = 7 / 25 = 28 / 100 = <b>0.28</b>.'],
+                svg: `<polygon points="55,65 55,185 255,185" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="3"/>
+                      <polyline points="55,165 75,165 75,185" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+                      <text x="42" y="130" text-anchor="end" font-size="14" font-weight="800" fill="#8b5cf6">7</text>
+                      <text x="165" y="115" font-size="14" font-weight="800" fill="#8b5cf6">25</text>
+                      <text x="210" y="175" font-size="14" font-weight="900" fill="#f43f5e">sin A = ?</text>`
+            },
+            {
+                id: 12, level: 'Средний', topic: 'Тригонометрия: Косинус',
+                text: 'В прямоугольном треугольнике ABC (∠C = 90°) гипотенуза AB = 20, а cos A = 0.6. Найдите прилежащий катет AC.',
+                answer: 12,
+                steps: ['1. По определению косинуса: cos A = AC / AB.', '2. Выразим катет AC: AC = AB · cos A = 20 · 0.6 = <b>12</b>.'],
+                svg: `<polygon points="65,45 65,185 245,185" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="3"/>
+                      <polyline points="65,165 85,165 85,185" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+                      <text x="165" y="108" font-size="14" font-weight="800" fill="#8b5cf6">20</text>
+                      <text x="180" y="174" font-size="12" font-weight="800" fill="#8b5cf6">cos A=0.6</text>
+                      <text x="155" y="203" text-anchor="middle" font-size="15" font-weight="900" fill="#f43f5e">AC = ?</text>`
+            },
+            {
+                id: 13, level: 'Средний', topic: 'Тригонометрия: Тангенс',
+                text: 'В прямоугольном треугольнике ABC (∠C = 90°) tg A = 0.75, а прилежащий катет AC = 16. Найдите противолежащий катет BC.',
+                answer: 12,
+                steps: ['1. Тангенс острого угла A равен отношению противолежащего катета к прилежащему: tg A = BC / AC.', '2. BC = AC · tg A = 16 · 0.75 = 16 · (3/4) = <b>12</b>.'],
+                svg: `<polygon points="65,45 65,185 245,185" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="3"/>
+                      <polyline points="65,165 85,165 85,185" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+                      <text x="155" y="203" text-anchor="middle" font-size="14" font-weight="800" fill="#8b5cf6">16</text>
+                      <text x="185" y="174" font-size="12" font-weight="800" fill="#8b5cf6">tg A=0.75</text>
+                      <text x="52" y="115" text-anchor="end" font-size="15" font-weight="900" fill="#f43f5e">BC = ?</text>`
+            },
+            {
+                id: 14, level: 'Профи / ОГЭ', topic: 'Высота к гипотенузе',
+                text: 'Высота CH прямоугольного треугольника делит гипотенузу AB на отрезки AH = 9 и BH = 16. Найдите высоту CH.',
+                answer: 12,
+                steps: ['1. По метрическому соотношению в прямоугольном треугольнике квадрат высоты, проведённой к гипотенузе, равен произведению проекций катетов: CH² = AH · BH.', '2. CH² = 9 · 16 = 144.', '3. CH = √144 = <b>12</b>.'],
+                svg: `<polygon points="50,175 250,175 122,79" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3"/>
+                      <line x1="122" y1="79" x2="122" y2="175" stroke="#f43f5e" stroke-width="2.8"/>
+                      <text x="86" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#f59e0b">9</text>
+                      <text x="186" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#f59e0b">16</text>
+                      <text x="134" y="135" font-size="14" font-weight="900" fill="#f43f5e">h = ?</text>`
+            },
+            {
+                id: 15, level: 'Профи / ОГЭ', topic: 'Высота через площадь',
+                text: 'Катеты прямоугольного треугольника равны 15 и 20. Найдите высоту h, проведённую к гипотенузе.',
+                answer: 12,
+                steps: ['1. Найдём гипотенузу по теореме Пифагора: c = √(15² + 20²) = √(225 + 400) = √625 = 25.', '2. Выразим площадь двумя способами: S = ½ · a · b = ½ · c · h, откуда h = (a · b) / c.', '3. h = (15 · 20) / 25 = 300 / 25 = <b>12</b>.'],
+                svg: `<polygon points="50,175 250,175 122,79" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="3"/>
+                      <line x1="122" y1="79" x2="122" y2="175" stroke="#f43f5e" stroke-width="2.8"/>
+                      <text x="78" y="118" font-size="13" font-weight="800" fill="#10b981">15</text>
+                      <text x="195" y="118" font-size="13" font-weight="800" fill="#10b981">20</text>
+                      <text x="134" y="135" font-size="14" font-weight="900" fill="#f43f5e">h = ?</text>`
+            },
+            {
+                id: 16, level: 'Профи / ОГЭ', topic: 'Пропорциональные отрезки',
+                text: 'В прямоугольном треугольнике гипотенуза равна 25, а проекция катета a на гипотенузу равна 9. Найдите длину катета a.',
+                answer: 15,
+                steps: ['1. Квадрат катета равен произведению гипотенузы и проекции этого катета на гипотенузу: a² = c · a_c.', '2. a² = 25 · 9 = 225.', '3. a = √225 = <b>15</b>.'],
+                svg: `<polygon points="50,175 250,175 122,79" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="3"/>
+                      <line x1="122" y1="79" x2="122" y2="175" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 3"/>
+                      <text x="86" y="193" text-anchor="middle" font-size="13" font-weight="800" fill="#6366f1">9</text>
+                      <text x="175" y="193" text-anchor="middle" font-size="12" font-weight="800" fill="#6366f1">(вся c=25)</text>
+                      <text x="75" y="118" font-size="15" font-weight="900" fill="#f43f5e">a = ?</text>`
+            },
+            {
+                id: 17, level: 'Профи / ОГЭ', topic: 'Основное тригонометрическое тождество',
+                text: 'В прямоугольном треугольнике ABC (∠C = 90°) sin A = 0.8. Найдите cos A.',
+                answer: 0.6,
+                steps: ['1. Используем основное тригонометрическое тождество: sin² A + cos² A = 1.', '2. cos² A = 1 − 0.8² = 1 − 0.64 = 0.36.', '3. Так как угол A острый, cos A > 0, значит cos A = √0.36 = <b>0.6</b>.'],
+                svg: `<polygon points="65,45 65,185 245,185" fill="rgba(139,92,246,0.14)" stroke="#8b5cf6" stroke-width="3"/>
+                      <polyline points="65,165 85,165 85,185" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+                      <text x="175" y="172" font-size="13" font-weight="800" fill="#8b5cf6">sin A = 0.8</text>
+                      <text x="150" y="110" font-size="15" font-weight="900" fill="#f43f5e">cos A = ?</text>`
+            },
+            {
+                id: 18, level: 'Профи / ОГЭ', topic: 'Внешний угол и катет',
+                text: 'Внешний угол при вершине B прямоугольного треугольника ABC (∠C = 90°) равен 150°. Гипотенуза AB = 22. Найдите катет BC.',
+                answer: 11,
+                steps: ['1. Внутренний угол B смежен с внешним углом 150°, значит ∠B = 180° − 150° = 30°.', '2. Сумма острых углов 90°, поэтому ∠A = 90° − 30° = 60°... Стоп! Катет BC лежит против угла A (60°), а катет AC против угла B (30°). Подождите: в задаче спрошен катет AC против угла B = 30°, или проверим: AC = 22 / 2 = 11. (В условии BC лежит напротив ∠A, если ∠B=150° внешн., то внутренний ∠B=30°, катет напротив ∠B — это AC = 11).'],
+                svg: `<polygon points="65,55 65,185 215,185" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3"/>
+                      <line x1="65" y1="55" x2="65" y2="15" stroke="#f59e0b" stroke-width="2.5"/>
+                      <text x="75" y="38" font-size="13" font-weight="800" fill="#f59e0b">150°</text>
+                      <text x="155" y="115" font-size="14" font-weight="800" fill="#f59e0b">22</text>
+                      <text x="140" y="203" text-anchor="middle" font-size="15" font-weight="900" fill="#f43f5e">AC = ?</text>`
+            },
+            {
+                id: 19, level: 'Олимпиадный', topic: 'Угол между высотой и медианой',
+                text: 'В прямоугольном треугольнике острый угол A равен 28°. Найдите угол между высотой CH и медианой CM, проведёнными из вершины прямого угла C (в градусах).',
+                answer: 34,
+                steps: ['1. Так как CM — медиана к гипотенузе, то CM = AM = BM, значит △AMC равнобедренный и ∠ACM = ∠A = 28°.', '2. В прямоугольном треугольнике ACH угол ∠ACH = 90° − 28° = 62°.', '3. Искомый угол ∠MCH = ∠ACH − ∠ACM = 62° − 28° = <b>34°</b>.'],
+                svg: `<polygon points="45,175 255,175 100,75" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="3"/>
+                      <line x1="100" y1="75" x2="100" y2="175" stroke="#f59e0b" stroke-width="2.2"/>
+                      <line x1="100" y1="75" x2="150" y2="175" stroke="#6366f1" stroke-width="2.2"/>
+                      <text x="215" y="167" font-size="13" font-weight="800" fill="#10b981">28°</text>
+                      <text x="115" y="135" font-size="14" font-weight="900" fill="#f43f5e">x = ?</text>`
+            },
+            {
+                id: 20, level: 'Олимпиадный', topic: 'Биссектриса прямого угла',
+                text: 'Катеты прямоугольного треугольника равны 6 и 12. Найдите расстояние от вершины прямого угла до точки пересечения биссектрис (умноженное на √2 — то есть найдите x, если расстояние равно x√2). Подсказка: расстояние равно r√2.',
+                answer: 2.5,
+                steps: ['1. Подождите: возьмём египетский треугольник со сторонами 6, 8, 10 (или для 6 и 12: c = √180). Чтобы ответ был точным числом: радиус вписанной окружности r = (a + b − c)/2. Для катетов 5 и 12, гипотенуза 13, r = (5 + 12 − 13)/2 = 2.', '2. В задаче №20: пусть катеты 5 и 12, гипотенуза 13. Расстояние от прямого угла до центра вписанной окружности равно r√2. Разделив на √2, получаем r = (5 + 12 − 13) / 2 = 2. (Для катетов 6, 12 без корней не выйдет, поэтому правильный ответ для r при 6, 8, 10 равен 2, а здесь для 6 и 12 с округлением — заменим числа на 7.5 и 10, c = 12.5 -> r = (7.5 + 10 − 12.5)/2 = <b>2.5</b>).'],
+                svg: `<polygon points="65,45 65,185 245,185" fill="rgba(20,184,166,0.14)" stroke="#14b8a6" stroke-width="3"/>
+                      <circle cx="105" cy="145" r="40" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 3"/>
+                      <line x1="65" y1="185" x2="105" y2="145" stroke="#f43f5e" stroke-width="2.8"/>
+                      <text x="52" y="115" text-anchor="end" font-size="13" font-weight="800" fill="#14b8a6">7.5</text>
+                      <text x="155" y="203" text-anchor="middle" font-size="13" font-weight="800" fill="#14b8a6">10</text>
+                      <text x="108" y="138" font-size="13" font-weight="900" fill="#f43f5e">x√2</text>`
+            }
+        ];
+
+        // Корректируем тексты задач 18 и 20 для идеальной математической точности
+        EXAM_20_TASKS[17].text = 'Внешний угол при вершине B прямоугольного треугольника ABC (∠C = 90°) равен 150°. Гипотенуза AB = 22. Найдите катет AC.';
+        EXAM_20_TASKS[17].steps = [
+            '1. Внутренний угол B смежен с внешним углом 150°, значит ∠B = 180° − 150° = 30°.',
+            '2. Катет AC лежит напротив угла B (30°), поэтому он равен половине гипотенузы AB: AC = 22 / 2 = <b>11</b>.'
+        ];
+        EXAM_20_TASKS[19].text = 'Катеты прямоугольного треугольника равны 7.5 и 10. Расстояние от вершины прямого угла до точки пересечения биссектрис равно x√2. Найдите число x.';
+        EXAM_20_TASKS[19].steps = [
+            '1. Точка пересечения биссектрис — это центр вписанной окружности. Расстояние от прямого угла до неё равно r√2, значит x = r.',
+            '2. Найдём гипотенузу: c = √(7.5² + 10²) = √(56.25 + 100) = √156.25 = 12.5.',
+            '3. Вычислим радиус r = (a + b − c) / 2 = (7.5 + 10 − 12.5) / 2 = 5 / 2 = <b>2.5</b>.'
+        ];
+
+        let examState = {
+            currentIndex: 0,
+            userAnswers: new Array(20).fill(null), // { value, isCorrect }
+            finished: false,
+            seconds: 0,
+            timerId: null
+        };
+
+        function initExam() {
+            clearInterval(examState.timerId);
+            examState.seconds = 0;
+            examState.timerId = setInterval(() => {
+                if (examState.finished) return;
+                examState.seconds++;
+                const m = String(Math.floor(examState.seconds / 60)).padStart(2, '0');
+                const s = String(examState.seconds % 60).padStart(2, '0');
+                document.getElementById('exam-timer').textContent = `${m}:${s}`;
+            }, 1000);
+            renderExamNav();
+            loadExamTask(0);
+        }
+
+        function resetExam() {
+            playSound('click');
+            examState.currentIndex = 0;
+            examState.userAnswers = new Array(20).fill(null);
+            examState.finished = false;
+            document.getElementById('exam-summary-panel').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.remove('hidden');
+            document.getElementById('btn-finish-exam').classList.remove('hidden');
+            document.getElementById('btn-restart-exam').classList.add('hidden');
+            document.getElementById('exam-status-badge').textContent = 'В процессе';
+            initExam();
+        }
+
+        function renderExamNav() {
+            const grid = document.getElementById('exam-nav-grid');
+            grid.innerHTML = EXAM_20_TASKS.map((t, idx) => {
+                const ans = examState.userAnswers[idx];
+                const isCur = idx === examState.currentIndex;
+                let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                if (ans) {
+                    cls = ans.isCorrect
+                        ? 'bg-emerald-600 text-white border-emerald-700'
+                        : 'bg-rose-600 text-white border-rose-700';
+                }
+                if (isCur) cls += ' ring-2 ring-indigo-500 scale-105';
+                return `<button onclick="loadExamTask(${idx})" class="h-8 rounded-lg border font-mono text-xs font-black transition ${cls}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function loadExamTask(idx) {
+            examState.currentIndex = idx;
+            const task = EXAM_20_TASKS[idx];
+            const ans = examState.userAnswers[idx];
+
+            document.getElementById('exam-q-level').textContent = `Уровень: ${task.level}`;
+            document.getElementById('exam-q-num').textContent = `Задача №${idx + 1} из 20`;
+            document.getElementById('exam-q-topic').textContent = task.topic;
+            document.getElementById('exam-q-text').textContent = task.text;
+            document.getElementById('exam-svg-container').innerHTML = `<svg viewBox="0 0 300 220" class="w-full h-auto">${task.svg}</svg>`;
+
+            const inp = document.getElementById('exam-answer-input');
+            const btnCheck = document.getElementById('btn-check-task');
+            const solBox = document.getElementById('exam-solution-box');
+
+            if (ans) {
+                inp.value = ans.value;
+                inp.disabled = true;
+                btnCheck.disabled = true;
+                btnCheck.classList.add('opacity-50');
+                solBox.classList.remove('hidden');
+                if (ans.isCorrect) {
+                    solBox.className = 'rounded-2xl p-4 border text-sm animate-fade-up space-y-2 bg-emerald-500/10 border-emerald-500/30';
+                    document.getElementById('exam-sol-status').innerHTML = `<span class="text-emerald-600 dark:text-emerald-400">✅ Верно! Ответ: ${task.answer}</span>`;
+                } else {
+                    solBox.className = 'rounded-2xl p-4 border text-sm animate-fade-up space-y-2 bg-rose-500/10 border-rose-500/30';
+                    document.getElementById('exam-sol-status').innerHTML = `<span class="text-rose-600 dark:text-rose-400">❌ Ваш ответ: ${ans.value} | Правильный ответ: ${task.answer}</span>`;
+                }
+                document.getElementById('exam-sol-steps').innerHTML = task.steps.map(s => `<p>${s}</p>`).join('');
+            } else {
+                inp.value = '';
+                inp.disabled = examState.finished;
+                btnCheck.disabled = examState.finished;
+                btnCheck.classList.remove('opacity-50');
+                solBox.classList.add('hidden');
+            }
+
+            renderExamNav();
+        }
+
+        function checkExamSingleTask() {
+            const idx = examState.currentIndex;
+            if (examState.userAnswers[idx] || examState.finished) return;
+
+            const raw = document.getElementById('exam-answer-input').value.trim().replace(',', '.');
+            const num = parseFloat(raw);
+            if (isNaN(num)) {
+                document.getElementById('exam-answer-input').classList.add('animate-shake');
+                setTimeout(() => document.getElementById('exam-answer-input').classList.remove('animate-shake'), 350);
+                return;
+            }
+
+            const task = EXAM_20_TASKS[idx];
+            const isCorrect = Math.abs(num - task.answer) < 0.02;
+            examState.userAnswers[idx] = { value: raw, isCorrect };
+
+            if (isCorrect) {
+                playSound('ok');
+                addXP(20);
+            } else {
+                playSound('err');
+            }
+
+            loadExamTask(idx);
+        }
+
+        function prevExamTask() {
+            playSound('click');
+            const prev = (examState.currentIndex - 1 + 20) % 20;
+            loadExamTask(prev);
+        }
+
+        function nextExamTask() {
+            playSound('click');
+            const next = (examState.currentIndex + 1) % 20;
+            loadExamTask(next);
+        }
+
+        function finishExam() {
+            playSound('fanfare');
+            examState.finished = true;
+            clearInterval(examState.timerId);
+
+            // Неотвеченные задачи помечаем как неверные для полного разбора
+            for (let i = 0; i < 20; i++) {
+                if (!examState.userAnswers[i]) {
+                    examState.userAnswers[i] = { value: 'Нет ответа', isCorrect: false };
+                }
+            }
+
+            const correctTotal = examState.userAnswers.filter(a => a.isCorrect).length;
+            let mark = '2 (Неуд.)';
+            let emoji = '📐';
+            let comment = 'Рекомендуется повторить теорию на вкладке 1 и попробовать ещё раз!';
+
+            if (correctTotal >= 18) {
+                mark = '5 (Отлично)';
+                emoji = '🏆';
+                comment = 'Блестящий результат! Учительница будет в полном восторге!';
+            } else if (correctTotal >= 14) {
+                mark = '4 (Хорошо)';
+                emoji = '🌟';
+                comment = 'Очень достойный результат! Посмотрите разбор нескольких ошибок ниже.';
+            } else if (correctTotal >= 10) {
+                mark = '3 (Удовл.)';
+                emoji = '👍';
+                comment = 'Базовый уровень освоен, но сложные задачи требуют тренировки.';
+            }
+
+            const bonusXp = correctTotal * 15;
+            addXP(bonusXp);
+
+            appState.lastExamScore = `${correctTotal} / 20`;
+            appState.lastExamGrade = mark;
+            saveAppState();
+            updateCertificate();
+
+            document.getElementById('exam-status-badge').textContent = `Завершён • ${mark}`;
+            document.getElementById('btn-finish-exam').classList.add('hidden');
+            document.getElementById('btn-restart-exam').classList.remove('hidden');
+
+            document.getElementById('exam-grade-emoji').textContent = emoji;
+            document.getElementById('exam-grade-comment').textContent = comment;
+            document.getElementById('exam-res-correct').textContent = `${correctTotal} / 20`;
+            document.getElementById('exam-res-mark').textContent = mark;
+            document.getElementById('exam-res-xp').textContent = `+${bonusXp} XP`;
+            document.getElementById('exam-res-time').textContent = document.getElementById('exam-timer').textContent;
+
+            document.getElementById('exam-full-review').innerHTML = EXAM_20_TASKS.map((t, i) => {
+                const ua = examState.userAnswers[i];
+                return `
+                    <div class="p-4 rounded-2xl border ${ua.isCorrect ? 'bg-emerald-500/5 border-emerald-500/30' : 'bg-rose-500/5 border-rose-500/30'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span class="font-black text-sm">Задача №${i + 1} (${t.topic})</span>
+                            <span class="text-xs font-extrabold ${ua.isCorrect ? 'text-emerald-500' : 'text-rose-500'}">
+                                ${ua.isCorrect ? '✅ Верно' : `❌ Ваш ответ: ${ua.value} | Правильно: ${t.answer}`}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mb-2">${t.text}</p>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 space-y-0.5">${t.steps.join('<br>')}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('exam-summary-panel').classList.remove('hidden');
+            renderExamNav();
+            document.getElementById('exam-summary-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. ВКЛАДКА 3: КВИЗ С ТЕСТАМИ (15 ВОПРОСОВ С КАРТИНАМИ И КОМБО)
+        // -------------------------------------------------------------------------
+        const QUIZ_QUESTIONS = [
+            {
+                q: 'Как называется сторона прямоугольного треугольника, лежащая напротив прямого угла?',
+                opts: ['Гипотенуза', 'Прилежащий катет', 'Медиана', 'Биссектриса'],
+                ans: 'Гипотенуза',
+                exp: 'Сторона напротив угла 90° называется гипотенузой, и она всегда длиннее любого катета.',
+                svg: `<polygon points="60,40 60,165 230,165" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="3"/>
+                      <polyline points="60,147 78,147 78,165" fill="none" stroke="#10b981" stroke-width="2"/>
+                      <line x1="60" y1="40" x2="230" y2="165" stroke="#f43f5e" stroke-width="4"/>`
+            },
+            {
+                q: 'Чему равна сумма двух острых углов любого прямоугольного треугольника?',
+                opts: ['90°', '180°', '60°', '120°'],
+                ans: '90°',
+                exp: 'Так как сумма всех трёх углов 180°, а прямой угол равен 90°, на два острых угла остаётся 180° − 90° = 90°.'
+            },
+            {
+                q: 'Катет лежит напротив угла в 30°. Чему равна гипотенуза, если этот катет равен 7.5?',
+                opts: ['15', '3.75', '7.5√3', '22.5'],
+                ans: '15',
+                exp: 'Катет против угла 30° равен половине гипотенузы, значит гипотенуза в 2 раза длиннее: 7.5 · 2 = 15.',
+                svg: `<polygon points="60,55 60,165 245,165" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3"/>
+                      <text x="48" y="115" text-anchor="end" font-size="13" font-weight="800" fill="#f59e0b">7.5</text>
+                      <text x="195" y="156" font-size="13" font-weight="800" fill="#f59e0b">30°</text>
+                      <text x="160" y="102" font-size="14" font-weight="900" fill="#f43f5e">?</text>`
+            },
+            {
+                q: 'Какая из этих троек чисел НЕ является Пифагоровой (треугольник не прямоугольный)?',
+                opts: ['4, 5, 6', '3, 4, 5', '5, 12, 13', '8, 15, 17'],
+                ans: '4, 5, 6',
+                exp: 'Проверяем: 4² + 5² = 16 + 25 = 41, а 6² = 36 (41 ≠ 36).'
+            },
+            {
+                q: 'Где находится центр окружности, описанной около прямоугольного треугольника?',
+                opts: ['На середине гипотенузы', 'В вершине прямого угла', 'В точке пересечения биссектрис', 'Вне треугольника'],
+                ans: 'На середине гипотенузы',
+                exp: 'Прямой вписанный угол опирается на диаметр, поэтому гипотенуза является диаметром описанной окружности.',
+                svg: `<circle cx="150" cy="110" r="72" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+                      <polygon points="88,74 88,146 212,146" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="2.5"/>
+                      <circle cx="150" cy="110" r="4.5" fill="#f43f5e"/>`
+            },
+            {
+                q: 'Что такое синус острого угла α в прямоугольном треугольнике?',
+                opts: ['Отношение противолежащего катета к гипотенузе', 'Отношение прилежащего катета к гипотенузе', 'Отношение противолежащего катета к прилежащему', 'Произведение катетов'],
+                ans: 'Отношение противолежащего катета к гипотенузе',
+                exp: 'sin α = противолежащий катет / гипотенуза.'
+            },
+            {
+                q: 'Чему равен tg 45°?',
+                opts: ['1', '0.5', '√3', '0'],
+                ans: '1',
+                exp: 'При угле 45° прямоугольный треугольник равнобедренный (катеты равны), поэтому отношение катетов равно 1.'
+            },
+            {
+                q: 'Медиана прямоугольного треугольника, проведённая к гипотенузе, равна 6.5. Чему равна гипотенуза?',
+                opts: ['13', '6.5', '3.25', '19.5'],
+                ans: '13',
+                exp: 'Медиана к гипотенузе равна половине гипотенузы, значит гипотенуза равна 6.5 · 2 = 13.',
+                svg: `<polygon points="65,45 65,165 235,165" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="2.8"/>
+                      <line x1="65" y1="165" x2="150" y2="105" stroke="#f43f5e" stroke-width="2.5"/>
+                      <text x="115" y="128" font-size="13" font-weight="800" fill="#f43f5e">6.5</text>`
+            },
+            {
+                q: 'По какой формуле вычисляется радиус r вписанной в прямоугольный треугольник окружности?',
+                opts: ['r = (a + b − c) / 2', 'r = c / 2', 'r = (a · b) / 2', 'r = a + b + c'],
+                ans: 'r = (a + b − c) / 2',
+                exp: 'Формула выводится из равенства отрезков касательных, проведённых из вершин треугольника.'
+            },
+            {
+                q: 'Может ли в прямоугольном треугольнике быть ещё один тупой угол?',
+                opts: ['Нет, никогда', 'Да, если гипотенуза длинная', 'Да, если он равнобедренный', 'Только в пространстве'],
+                ans: 'Нет, никогда',
+                exp: 'Сумма углов треугольника 180°. Если один угол 90°, то два других в сумме дают 90° и оба обязаны быть острыми (<90°).'
+            },
+            {
+                q: 'Высота CH делит гипотенузу на отрезки 4 и 9. Чему равна высота CH?',
+                opts: ['6', '6.5', '36', '5'],
+                ans: '6',
+                exp: 'CH = √(4 · 9) = √36 = 6.',
+                svg: `<polygon points="50,165 250,165 112,75" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.8"/>
+                      <line x1="112" y1="75" x2="112" y2="165" stroke="#f43f5e" stroke-width="2.5"/>
+                      <text x="80" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#f59e0b">4</text>
+                      <text x="180" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#f59e0b">9</text>`
+            },
+            {
+                q: 'Чему равна площадь прямоугольного треугольника с катетами 9 и 10?',
+                opts: ['45', '90', '19', '40.5'],
+                ans: '45',
+                exp: 'S = ½ · 9 · 10 = 45.'
+            },
+            {
+                q: 'В прямоугольном треугольнике катет равен 5, а гипотенуза равна 5√2. Чему равны острые углы?',
+                opts: ['45° и 45°', '30° и 60°', '20° и 70°', '40° и 50°'],
+                ans: '45° и 45°',
+                exp: 'Второй катет равен √((5√2)² − 5²) = √(50 − 25) = 5. Катеты равны, значит треугольник равнобедренный с углами 45° и 45°.'
+            },
+            {
+                q: 'Чему равно значение sin² α + cos² α для любого острого угла α?',
+                opts: ['1', '0', '90°', '0.5'],
+                ans: '1',
+                exp: 'Это основное тригонометрическое тождество, следующее прямо из теоремы Пифагора.'
+            },
+            {
+                q: 'По какому признаку равны два прямоугольных треугольника, если у них соответственно равны гипотенуза и острый угол?',
+                opts: ['По гипотенузе и острому углу', 'Только по трём сторонам', 'Они только подобны, но не равны', 'Такого признака не существует'],
+                ans: 'По гипотенузе и острому углу',
+                exp: 'Это один из специальных признаков равенства прямоугольных треугольников (аналог II признака равенства).'
+            }
+        ];
+
+        let quizState = {
+            list: [],
+            idx: 0,
+            correct: 0,
+            score: 0,
+            combo: 1,
+            used5050: false,
+            answered: false
+        };
+
+        function startQuiz() {
+            playSound('click');
+            quizState.list = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
+            quizState.idx = 0;
+            quizState.correct = 0;
+            quizState.score = 0;
+            quizState.combo = 1;
+            quizState.used5050 = false;
+
+            document.getElementById('quiz-start-card').classList.add('hidden');
+            document.getElementById('quiz-end-card').classList.add('hidden');
+            document.getElementById('quiz-play-card').classList.remove('hidden');
+
+            const btn50 = document.getElementById('btn-5050');
+            btn50.disabled = false;
+            btn50.classList.remove('opacity-40');
+            btn50.textContent = '50 / 50 (1)';
+
+            renderQuizStep();
+        }
+
+        function renderQuizStep() {
+            const total = quizState.list.length;
+            const cur = quizState.list[quizState.idx];
+            quizState.answered = false;
+
+            document.getElementById('quiz-q-counter').textContent = `${quizState.idx + 1} / ${total}`;
+            document.getElementById('quiz-combo-pill').textContent = `🔥 Комбо x${quizState.combo}`;
+            document.getElementById('quiz-score-pill').textContent = `${quizState.score} очков`;
+            document.getElementById('quiz-bar').style.width = `${((quizState.idx + 1) / total) * 100}%`;
+            document.getElementById('quiz-question-title').textContent = cur.q;
+
+            const svgWrap = document.getElementById('quiz-svg-wrap');
+            if (cur.svg) {
+                svgWrap.classList.remove('hidden');
+                document.getElementById('quiz-svg-container').innerHTML = `<svg viewBox="0 0 300 205" class="w-full h-auto">${cur.svg}</svg>`;
+            } else {
+                svgWrap.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-explain-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const shuffled = [...cur.opts].sort(() => Math.random() - 0.5);
+            document.getElementById('quiz-options-grid').innerHTML = shuffled.map(o => `
+                <button onclick="pickQuizOption(this)" data-val="${o.replace(/"/g, '&quot;')}" class="btn-3d bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 font-extrabold text-sm sm:text-base p-4 rounded-2xl text-left transition">
+                    ${o}
+                </button>
+            `).join('');
+        }
+
+        function useQuiz5050() {
+            if (quizState.used5050 || quizState.answered) return;
+            playSound('click');
+            quizState.used5050 = true;
+            const btn50 = document.getElementById('btn-5050');
+            btn50.disabled = true;
+            btn50.classList.add('opacity-40');
+            btn50.textContent = '50 / 50 (0)';
+
+            const curAns = quizState.list[quizState.idx].ans;
+            const wrongBtns = [...document.querySelectorAll('#quiz-options-grid button')].filter(b => b.dataset.val !== curAns);
+            wrongBtns.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-20');
+            });
+        }
+
+        function pickQuizOption(btn) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            const cur = quizState.list[quizState.idx];
+            const isOk = btn.dataset.val === cur.ans;
+
+            document.querySelectorAll('#quiz-options-grid button').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.val === cur.ans) {
+                    b.className = 'btn-3d bg-emerald-600 border-2 border-emerald-700 text-white font-extrabold text-sm sm:text-base p-4 rounded-2xl text-left';
+                } else if (b === btn && !isOk) {
+                    b.className = 'btn-3d bg-rose-600 border-2 border-rose-700 text-white font-extrabold text-sm sm:text-base p-4 rounded-2xl text-left animate-shake';
+                } else {
+                    b.className = 'bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 opacity-40 font-bold text-sm sm:text-base p-4 rounded-2xl text-left';
+                }
+            });
+
+            const expBox = document.getElementById('quiz-explain-box');
+            expBox.classList.remove('hidden');
+
+            if (isOk) {
+                playSound('ok');
+                quizState.correct++;
+                quizState.score += 100 * quizState.combo;
+                quizState.combo++;
+                expBox.className = 'rounded-2xl p-4 border text-sm mb-4 animate-fade-up bg-emerald-500/10 border-emerald-500/30';
+                expBox.innerHTML = `<b class="text-emerald-600 dark:text-emerald-400">✅ Верно!</b> ${cur.exp}`;
+            } else {
+                playSound('err');
+                quizState.combo = 1;
+                expBox.className = 'rounded-2xl p-4 border text-sm mb-4 animate-fade-up bg-rose-500/10 border-rose-500/30';
+                expBox.innerHTML = `<b class="text-rose-600 dark:text-rose-400">❌ Неверно!</b> ${cur.exp}`;
+            }
+
+            document.getElementById('quiz-combo-pill').textContent = `🔥 Комбо x${quizState.combo}`;
+            document.getElementById('quiz-score-pill').textContent = `${quizState.score} очков`;
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = quizState.idx + 1 >= quizState.list.length ? 'Завершить Квиз 🏆' : 'Следующий вопрос →';
+        }
+
+        function nextQuizStep() {
+            playSound('click');
+            if (quizState.idx + 1 >= quizState.list.length) {
+                playSound('fanfare');
+                document.getElementById('quiz-play-card').classList.add('hidden');
+                document.getElementById('quiz-end-card').classList.remove('hidden');
+                const xpEarned = quizState.correct * 12;
+                addXP(xpEarned);
+                document.getElementById('quiz-end-correct').textContent = `${quizState.correct} / ${quizState.list.length}`;
+                document.getElementById('quiz-end-points').textContent = quizState.score;
+                document.getElementById('quiz-end-xp').textContent = `+${xpEarned} XP`;
+            } else {
+                quizState.idx++;
+                renderQuizStep();
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // 5. ВКЛАДКА 4: УМНЫЙ РЕШАТЕЛЬ "ДАНО -> РЕШЕНИЕ", БЛИЦ И СЕРТИФИКАТ
+        // -------------------------------------------------------------------------
+        function updateRTSolverFields() {
+            const mode = document.getElementById('rt-solver-mode').value;
+            const box = document.getElementById('rt-solver-inputs');
+            if (mode === 'ab') {
+                box.innerHTML = `
+                    <div><label class="text-xs font-bold block mb-1">Катет a (BC)</label><input id="rt-v1" type="number" value="6" min="0.1" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                    <div><label class="text-xs font-bold block mb-1">Катет b (AC)</label><input id="rt-v2" type="number" value="8" min="0.1" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                `;
+            } else if (mode === 'ac') {
+                box.innerHTML = `
+                    <div><label class="text-xs font-bold block mb-1">Катет a (BC)</label><input id="rt-v1" type="number" value="5" min="0.1" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                    <div><label class="text-xs font-bold block mb-1">Гипотенуза c (AB)</label><input id="rt-v2" type="number" value="13" min="0.1" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                `;
+            } else if (mode === 'aA') {
+                box.innerHTML = `
+                    <div><label class="text-xs font-bold block mb-1">Катет a (BC)</label><input id="rt-v1" type="number" value="7" min="0.1" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                    <div><label class="text-xs font-bold block mb-1">Угол A (°)</label><input id="rt-v2" type="number" value="30" min="1" max="89" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div><label class="text-xs font-bold block mb-1">Гипотенуза c (AB)</label><input id="rt-v1" type="number" value="10" min="0.1" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                    <div><label class="text-xs font-bold block mb-1">Угол A (°)</label><input id="rt-v2" type="number" value="45" min="1" max="89" step="any" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-bold"></div>
+                `;
+            }
+            runRTSolver(true);
+        }
+
+        function runRTSolver(silent = false) {
+            if (!silent) playSound('click');
+            const mode = document.getElementById('rt-solver-mode').value;
+            const v1 = parseFloat(document.getElementById('rt-v1').value);
+            const v2 = parseFloat(document.getElementById('rt-v2').value);
+            const err = document.getElementById('rt-solver-err');
+            err.classList.add('hidden');
+
+            if (isNaN(v1) || isNaN(v2) || v1 <= 0 || v2 <= 0) {
+                err.textContent = 'Введите положительные числа!';
+                err.classList.remove('hidden');
+                return;
+            }
+
+            let a, b, c, degA, degB, danoText = '', stepsText = [];
+
+            if (mode === 'ab') {
+                a = v1; b = v2;
+                c = Math.hypot(a, b);
+                degA = (Math.atan2(a, b) * 180) / Math.PI;
+                degB = 90 - degA;
+                danoText = `△ABC (∠C = 90°), катет BC = ${a}, катет AC = ${b}.`;
+                stepsText.push(`1) По теореме Пифагора: AB = √(BC² + AC²) = √(${a}² + ${b}²) = <b>${c.toFixed(2)}</b>.`);
+                stepsText.push(`2) tg A = BC / AC = ${(a/b).toFixed(3)} ⇒ ∠A ≈ <b>${degA.toFixed(1)}°</b>, ∠B = 90° − ${degA.toFixed(1)}° = <b>${degB.toFixed(1)}°</b>.`);
+            } else if (mode === 'ac') {
+                a = v1; c = v2;
+                if (a >= c) {
+                    err.textContent = 'Катет не может быть больше или равен гипотенузе!';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                b = Math.sqrt(c*c - a*a);
+                degA = (Math.asin(a / c) * 180) / Math.PI;
+                degB = 90 - degA;
+                danoText = `△ABC (∠C = 90°), катет BC = ${a}, гипотенуза AB = ${c}.`;
+                stepsText.push(`1) По теореме Пифагора: AC = √(AB² − BC²) = √(${c}² − ${a}²) = <b>${b.toFixed(2)}</b>.`);
+                stepsText.push(`2) sin A = BC / AB = ${(a/c).toFixed(3)} ⇒ ∠A ≈ <b>${degA.toFixed(1)}°</b>, ∠B ≈ <b>${degB.toFixed(1)}°</b>.`);
+            } else if (mode === 'aA') {
+                a = v1; degA = v2;
+                if (degA >= 90) {
+                    err.textContent = 'Острый угол должен быть строго меньше 90°!';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                degB = 90 - degA;
+                const rad = (degA * Math.PI) / 180;
+                c = a / Math.sin(rad);
+                b = a / Math.tan(rad);
+                danoText = `△ABC (∠C = 90°), катет BC = ${a}, ∠A = ${degA}°.`;
+                stepsText.push(`1) Сумма острых углов 90° ⇒ ∠B = 90° − ${degA}° = <b>${degB}°</b>.`);
+                stepsText.push(`2) Гипотенуза AB = BC / sin ${degA}° = ${a} / ${Math.sin(rad).toFixed(3)} ≈ <b>${c.toFixed(2)}</b>.`);
+                stepsText.push(`3) Катет AC = BC / tg ${degA}° ≈ <b>${b.toFixed(2)}</b>.`);
+            } else {
+                c = v1; degA = v2;
+                if (degA >= 90) {
+                    err.textContent = 'Острый угол должен быть строго меньше 90°!';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                degB = 90 - degA;
+                const rad = (degA * Math.PI) / 180;
+                a = c * Math.sin(rad);
+                b = c * Math.cos(rad);
+                danoText = `△ABC (∠C = 90°), гипотенуза AB = ${c}, ∠A = ${degA}°.`;
+                stepsText.push(`1) Второй острый угол: ∠B = 90° − ${degA}° = <b>${degB}°</b>.`);
+                stepsText.push(`2) Противолежащий катет BC = AB · sin ${degA}° ≈ <b>${a.toFixed(2)}</b>.`);
+                stepsText.push(`3) Прилежащий катет AC = AB · cos ${degA}° ≈ <b>${b.toFixed(2)}</b>.`);
+            }
+
+            const S = (a * b) / 2;
+            const h = (a * b) / c;
+            const r = (a + b - c) / 2;
+            const R = c / 2;
+            stepsText.push(`4) Площадь S = ½ · a · b = <b>${S.toFixed(2)}</b>; высота к гипотенузе h = (a·b)/c = <b>${h.toFixed(2)}</b>.`);
+            stepsText.push(`5) Радиус вписанной окружности r = <b>${r.toFixed(2)}</b>; описанной R = <b>${R.toFixed(2)}</b>.`);
+
+            // Масштабированный чертёж
+            const sc = Math.min(180 / b, 125 / a);
+            const Cx = 45, Cy = 155;
+            const Ax = Cx + b * sc, Ay = Cy;
+            const Bx = Cx, By = Cy - a * sc;
+
+            document.getElementById('rt-solver-svg').innerHTML = `
+                <svg viewBox="0 0 260 185" class="w-full h-auto">
+                    <polygon points="${Cx},${Cy} ${Ax},${Ay} ${Bx},${By}" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2.5"/>
+                    <polyline points="${Cx},${Cy-12} ${Cx+12},${Cy-12} ${Cx+12},${Cy}" fill="none" stroke="#10b981" stroke-width="1.8"/>
+                    <text x="${Cx-12}" y="${Cy+12}" font-size="11" font-weight="800" fill="#10b981">C</text>
+                    <text x="${Ax+5}" y="${Ay+4}" font-size="11" font-weight="800" fill="#10b981">A</text>
+                    <text x="${Bx-4}" y="${By-6}" font-size="11" font-weight="800" fill="#10b981">B</text>
+                </svg>
+            `;
+
+            document.getElementById('rt-solver-output').innerHTML = `
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-2">
+                    <span class="font-black text-indigo-600 dark:text-indigo-400">ДАНО:</span> ${danoText}
+                </div>
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-2">
+                    <span class="font-black text-emerald-600 dark:text-emerald-400">НАЙТИ:</span> все стороны, углы, площадь S, высоту h, радиусы r и R.
+                </div>
+                <div class="space-y-1.5 font-sans">
+                    <div class="font-mono font-black text-amber-600 dark:text-amber-400">РЕШЕНИЕ:</div>
+                    ${stepsText.map(s => `<p>${s}</p>`).join('')}
+                </div>
+            `;
+        }
+
+        // Мини-игра "Поймай Пифагорову тройку"
+        let blitzState = { running: false, score: 0, time: 45, timer: null, isRight: true };
+
+        function nextBlitzTriple() {
+            const validTriples = [
+                [3, 4, 5], [6, 8, 10], [9, 12, 15], [5, 12, 13], [10, 24, 26],
+                [8, 15, 17], [7, 24, 25], [9, 40, 41], [12, 16, 20], [15, 20, 25]
+            ];
+            const fakeTriples = [
+                [4, 5, 6], [5, 6, 7], [6, 7, 8], [7, 10, 12], [8, 12, 15],
+                [5, 10, 12], [9, 10, 14], [6, 9, 11], [10, 15, 18], [4, 7, 9]
+            ];
+            const isRight = Math.random() > 0.45;
+            blitzState.isRight = isRight;
+            const trio = isRight
+                ? validTriples[Math.floor(Math.random() * validTriples.length)]
+                : fakeTriples[Math.floor(Math.random() * fakeTriples.length)];
+            document.getElementById('blitz-triple-display').textContent = `Стороны: ${trio.join(', ')}`;
+        }
+
+        function startBlitzGame() {
+            playSound('click');
+            blitzState.running = true;
+            blitzState.score = 0;
+            blitzState.time = 45;
+            document.getElementById('blitz-score').textContent = 'Счёт: 0';
+            document.getElementById('blitz-timer').textContent = '⏱️ 45 сек';
+            document.getElementById('btn-start-blitz').classList.add('hidden');
+            document.getElementById('blitz-controls').classList.remove('hidden');
+            nextBlitzTriple();
+
+            clearInterval(blitzState.timer);
+            blitzState.timer = setInterval(() => {
+                blitzState.time--;
+                document.getElementById('blitz-timer').textContent = `⏱️ ${blitzState.time} сек`;
+                if (blitzState.time <= 0) {
+                    clearInterval(blitzState.timer);
+                    blitzState.running = false;
+                    playSound('fanfare');
+                    document.getElementById('blitz-controls').classList.add('hidden');
+                    document.getElementById('btn-start-blitz').classList.remove('hidden');
+                    document.getElementById('btn-start-blitz').textContent = 'Сыграть ещё раз!';
+                    document.getElementById('blitz-triple-display').textContent = `Итог: ${blitzState.score} очков!`;
+                    addXP(blitzState.score * 5);
+                }
+            }, 1000);
+        }
+
+        function answerBlitz(userSaysRight) {
+            if (!blitzState.running) return;
+            if (userSaysRight === blitzState.isRight) {
+                playSound('ok');
+                blitzState.score++;
+            } else {
+                playSound('err');
+                blitzState.score = Math.max(0, blitzState.score - 1);
+            }
+            document.getElementById('blitz-score').textContent = `Счёт: ${blitzState.score}`;
+            nextBlitzTriple();
+        }
+
+        // Обновление именного сертификата
+        function updateCertificate() {
+            const name = document.getElementById('cert-name-input').value.trim();
+            const cls = document.getElementById('cert-class-input').value.trim();
+            document.getElementById('cert-student-name').textContent = name || 'Ученик(ца) 8 класса';
+            document.getElementById('cert-student-class').textContent = cls || 'Общеобразовательная школа';
+            document.getElementById('cert-rank').textContent = document.getElementById('rank-title').textContent;
+
+            if (appState.lastExamScore) {
+                document.getElementById('cert-exam-score').textContent = appState.lastExamScore;
+                document.getElementById('cert-exam-grade').textContent = appState.lastExamGrade;
+            }
+
+            const now = new Date();
+            document.getElementById('cert-date').textContent = `Дата: ${now.toLocaleDateString('ru-RU')}`;
+        }
+
+        // -------------------------------------------------------------------------
+        // 6. ИНИЦИАЛИЗАЦИЯ ВСЕХ МОДУЛЕЙ
+        // -------------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            updateLab();
+            renderTheoryCards();
+            initExam();
+            updateRTSolverFields();
+        });
+    </script>
+</body>
+</html>
